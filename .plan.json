@@ -1,0 +1,308 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Das Team pflegt die 24 Vorträge des Fachtags mit Titel, Referent oder Referentin, Raum, Beginn und Ende. Teilnehmende scannen den QR-Code auf der letzten Folie und landen ohne Anmeldung auf einer Seite mit dem Titel des Vortrags. Dort geben sie auf einem Bildschirm mit großen Knöpfen 1 bis 5 Sterne, beantworten die Frage zur Länge (zu kurz, genau richtig, zu lang) und schreiben optional einen Kommentar oder eine Frage. Wer eine Frage stellt, kann sie für die Leinwand freigeben. Die Moderation sieht auf einer Beamer-Seite je Vortrag Sterne-Durchschnitt, Anzahl der Bewertungen und die freigegebenen Fragen, neueste oben, alle 15 Sekunden aktualisiert. Feedback bleibt anonym, die Referentinnen und Referenten erhalten intern nach der Veranstaltung eine Auswertung.",
+    "outside_users": [
+      {
+        "who": "Teilnehmende des Fachtags",
+        "does": "bewerten einen Vortrag per QR-Code mit Sternen, Länge und optionalem Kommentar oder Frage"
+      }
+    ],
+    "roles": [
+      "Organisationsteam",
+      "Moderation",
+      "Referentinnen und Referenten"
+    ],
+    "main_tasks": [
+      "Vorträge pflegen",
+      "Feedback einsammeln",
+      "Freigegebene Fragen auf der Leinwand zeigen",
+      "Auswertung je Vortrag ansehen"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Organisationsteam",
+        "role": "administrator",
+        "apps": [
+          "vortraege",
+          "feedback"
+        ]
+      },
+      {
+        "persona": "Moderation",
+        "role": "standard",
+        "apps": [
+          "vortraege",
+          "feedback"
+        ]
+      },
+      {
+        "persona": "Referentinnen und Referenten",
+        "role": "minimal",
+        "apps": [
+          "vortraege",
+          "feedback"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [
+    {
+      "slug": "fragen-freigeben",
+      "label": {
+        "de": "Fragen für die Leinwand freigeben",
+        "en": "Approve questions for the screen"
+      },
+      "description": "Die Moderation wählt einen Vortrag und gibt Fragen der Teilnehmenden, die öffentlich gezeigt werden dürfen, für die Leinwand frei.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "feedback",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "auf_leinwand": "user"
+          },
+          "multiple": true,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `fragen-freigeben` — Fragen für die Leinwand freigeben\nDie Moderation wählt einen Vortrag und gibt Fragen der Teilnehmenden, die öffentlich gezeigt werden dürfen, für die Leinwand frei.\n\n## Your hook — import it, never rebuild what it owns\n`import { useFragenFreigebenFlow } from '@/lib/journey/flows/FragenFreigeben';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `feedback`: `{...flow.picks.feedback.select} {...flow.pick('feedback')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Vortrag wählen\n2. Fragen sehen, die Teilnehmende öffentlich freigegeben haben\n3. Fragen für die Leinwand markieren\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `feedback`:\n    - `auf_leinwand`: the user enters it (bind it through the layer: form.field/…)\n\n## Reads\n- `vortraege` columns titel, referent_vorname, referent_nachname, raum, beginn\n- `feedback` columns vortrag, kommentar, sterne, auf_leinwand\n\n## Success page\n- the success page offers the way back — `undo={flow.undo}` on <SuccessStep>: „Freigabe zurücknehmen“ sets auf_leinwand=false\n- shows: `feedback.kommentar`, `feedback.auf_leinwand`\n"
+    }
+  ],
+  "public_pages": [
+    {
+      "slug": "vortrag-bewerten",
+      "purpose": "Teilnehmende öffnen über den QR-Code auf der letzten Folie die Seite ihres Vortrags und sehen oben den Titel. Auf einem Bildschirm mit großen Knöpfen geben sie ohne Anmeldung 1 bis 5 Sterne, beantworten die Frage zur Länge (zu kurz, genau richtig, zu lang) und können optional einen Kommentar oder eine Frage schreiben. Wer etwas schreibt, kann ankreuzen, dass die Frage öffentlich auf der Leinwand gezeigt werden darf. Das Feedback bleibt anonym.",
+      "designed": true,
+      "view": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "vortraege",
+          "columns": [
+            "titel",
+            "referent_vorname",
+            "referent_nachname"
+          ],
+          "filter": null,
+          "max_records": null
+        }
+      ],
+      "creates": [
+        {
+          "entity": "feedback",
+          "fields": {
+            "vortrag": "picked",
+            "sterne": "user",
+            "laenge": "user",
+            "kommentar": "user",
+            "oeffentlich": "user"
+          },
+          "fixed": {},
+          "multiple": false,
+          "show_when": [
+            {
+              "field": "oeffentlich",
+              "when": "kommentar",
+              "values": [],
+              "op": "filled",
+              "required": false,
+              "unheld": ""
+            }
+          ],
+          "previews": [],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": {
+        "name": "vortrag",
+        "entity": "vortraege",
+        "label_field": "titel"
+      },
+      "door_per_record": {
+        "entity": "vortraege",
+        "param": "tor",
+        "link_param": "vortrag",
+        "refs": {
+          "feedback": "vortrag"
+        }
+      },
+      "vote": null,
+      "entry": {
+        "entity": "feedback",
+        "fields": [
+          {
+            "key": "sterne",
+            "required": true
+          },
+          {
+            "key": "laenge",
+            "required": false
+          },
+          {
+            "key": "kommentar",
+            "required": false
+          },
+          {
+            "key": "oeffentlich",
+            "required": false,
+            "when": {
+              "field": "kommentar",
+              "values": [],
+              "op": "filled"
+            }
+          }
+        ],
+        "linkRef": {
+          "field": "vortrag",
+          "preset": true
+        },
+        "shownRef": null,
+        "subject": null,
+        "keyField": null,
+        "deviceFields": [],
+        "entries": null,
+        "reads": {},
+        "unheld": [],
+        "systemFields": [],
+        "multiRef": null,
+        "parent": null,
+        "children": null,
+        "previews": [],
+        "overview": null,
+        "choices": []
+      },
+      "brief": "# Public page `vortrag-bewerten` — you draw its view\nTeilnehmende öffnen über den QR-Code auf der letzten Folie die Seite ihres Vortrags und sehen oben den Titel. Auf einem Bildschirm mit großen Knöpfen geben sie ohne Anmeldung 1 bis 5 Sterne, beantworten die Frage zur Länge (zu kurz, genau richtig, zu lang) und können optional einen Kommentar oder eine Frage schreiben. Wer etwas schreibt, kann ankreuzen, dass die Frage öffentlich auf der Leinwand gezeigt werden darf. Das Feedback bleibt anonym.\n\n## Your hook — everything the page DOES is in it\n`import { useVortragBewertenPage } from '@/lib/journey/pages/VortragBewerten';` then `const page = useVortragBewertenPage();` — reading the records, the visitor's input, the choices, the checks of the plan, the draft, the send and what was sent are GENERATED from the plan. You write ONLY how the page looks and what it says: `src/pages/public/VortragBewertenView.tsx` with `export default function VortragBewertenView()`. Nothing else, no surface fragment — the page's declaration comes from the plan.\n- The types: `.lane-context.md` → „Designed page hooks“ (`VortragBewertenPage` and the view models it returns).\n- The reference: `src/components/public/DesignedEntry.tsx` draws the same hook today and stays the page when your view fails its gates. Read it for HOW each part is wired (which block, which prop); make the page better for this visitor and this purpose, never different in what it does.\n- `page.state`: loading · unavailable · missing-link (opened without its link) · empty (nothing to choose) · open · sent — every state gets its own screen with a sentence for the visitor; `page.retry()` after unavailable.\n- `page.heading`, `page.lead` (the owner's words), `page.facts` (what the page says about its record) — and `page.entry` — the shown record, the visitor's input (`page.entry.form`, its wizard and picks), the send, what was sent, the entries so far.\n\n## What the visitor fills — `feedback`, through `page.entry`\n- `sterne` „Wie hat dir der Vortrag gefallen?“ (required): `<Bound form={page.entry.form} name=… />`\n- `laenge` „Wie war die Länge des Vortrags?“: `<Bound form={page.entry.form} name=… />`\n- `kommentar` „Kommentar oder Frage an die Referentin“: `<Bound form={page.entry.form} name=… />`\n- `oeffentlich` „Frage darf öffentlich auf der Leinwand gezeigt werden“: `<Bound form={page.entry.form} name=… />`\n- A field with a custom part (`page.entry.fieldBlock(key)`) and every `page.entry.displayBlocks` entry are drawn through `<CustomSlot>` exactly as the reference does — never redrawn by hand.\n\n## Built like a flow page — steps, „Prüfen“, the sent screen\n- `page.entry.wizard` is ALWAYS set: `steps` (the fields of each input step), `step`, `go(n)`, `check()`, `pickStep`, `kinds`, `draftKey`, `review`. Draw it exactly like a flow page — the reference's wizard branch is the pattern to copy:\n  - `<IntentWizardShell currentStep={wizard.step} onStepChange={wizard.go} forms={[page.entry.form]} draftKey={wizard.draftKey}>` with ONE `<WizardStep label=…>` per `wizard.steps` entry, in that order — never a step of your own, never one under a condition;\n  - each input step: its fields, then `<StepNav onNext={wizard.check} />` (the record to pick on `wizard.pickStep`);\n  - then the `<WizardStep label=\"Prüfen\">` with `<SummaryStep forms={[page.entry.form]} submit={page.entry.submit} variants={[{ id: 'send', label: …, confirm: () => page.entry.send() }]} />` — the send is only there;\n  - `page.state === 'sent'`: the success screen (`data-journey-success`, what was sent from `page.entry.sent`, `page.entry.another()` as a small second button `data-journey-again`) — the form is gone.\n- Never one flat form with every field: check-public and render-smoke refuse it.\n- Next to the send button: `page.entry.blocked` (why the send stopped where no field says it) and `page.entry.submit.error` — each in a `role=\"alert\"` paragraph. A send that stops says why.\n\n## One record per link\n- The page opens as `#/public/vortrag-bewerten?vortrag=<id>` and shows ONE `vortraege` record and what belongs to it — no search, no filter, no count over that one record; the record IS the page's subject. Where the purpose above speaks of all records, a search or filters, the link wins: the page shows what this one record holds (G5 on 0.0.670: a programme per event drew a search over one event).\n\n- Step titles: `page.stepTitles[n - 1]` for input step n — as the `<WizardStep label>` (the shell draws it as the step's heading: no heading of your own, V2 on 0.0.680 showed every title twice) and on the „Weiter“ that leads to it; never „Schritt n“ where a title is given (V2 on 0.0.678).\n\n## Rules\n- Never `page.base.port`, never create/update/delete, never fetch, never `@/lib/publicClient`, never useStepForm/useJourneySubmit/useLiveList/useRecordSearch/usePublicPage — check-public refuses them next to the hook.\n- No checks of your own: the hook's send refuses what the plan forbids and names the reason; show it where the reference shows it. A rule from the purpose that the hook does not hold is NOT yours to add — say nothing about it.\n- Every control a thumb presses — button, chip, radio, checkbox, stepper, a map's own controls — has a label and a hit area of at least 44 × 44 px (`min-h-11 min-w-11`); a 28 px radio is a miss on a phone.\n- The words are in the app's language, short, for a visitor who sees this page once.\n- Last step: `node scripts/check-staging.mjs .public-staging/VortragBewertenView.tsx` must print `check-staging: OK`.\n"
+    }
+  ],
+  "tools": [
+    {
+      "id": "auswertung-je-vortrag-erstellen",
+      "purpose": "Ein manuelles Werkzeug, das zu einem gewählten Vortrag Sterne-Durchschnitt, Anzahl, Verteilung der Länge und Kommentare als PDF erzeugt und unter Dateien ablegt."
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Die Vorträge pflegen wir im System mit Titel, Referent, Raum, Beginn und Ende",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Die Referentinnen bekommen nach der Veranstaltung intern eine Auswertung",
+      "feature": "distribution_view"
+    },
+    {
+      "wish": "Feedback auswerten und weitergeben",
+      "feature": "csv_json_export"
+    }
+  ],
+  "ownership": {
+    "feedback": {
+      "auf_leinwand": "intent:fragen-freigeben"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Je Vortrag: Durchschnitt der Sterne und Anzahl der Bewertungen",
+      "Freigegebene Fragen, neueste oben, auf der Beamer-Seite für die Moderation",
+      "Moderation kann Fragen zum Zeigen auf der Leinwand freigeben",
+      "Vorträge nach Raum und Beginn",
+      "Auswertung je Vortrag für Referentinnen nach der Veranstaltung"
+    ],
+    "hints": [
+      "Beamer-Seite lädt sich alle 15 Sekunden selbst neu und liest die Daten direkt, kein Werkzeug pro Feedback",
+      "Bei vielen gleichzeitigen Bewertungen in der Kaffeepause die Anzeige lesen, nicht per Werkzeug berechnen",
+      "Pro Vortrag ein QR-Link zur Bewertungsseite"
+    ],
+    "views": [
+      {
+        "route": "beamer",
+        "label": {
+          "de": "Beamer",
+          "en": "Projector"
+        },
+        "purpose": "Zeigt der Moderation im Raum je Vortrag den Durchschnitt der Sterne, die Anzahl der Bewertungen und die freigegebenen Fragen, neueste oben.",
+        "bare": true,
+        "live_seconds": 15,
+        "reads": [
+          {
+            "entity": "vortraege",
+            "columns": [
+              "titel",
+              "referent_vorname",
+              "referent_nachname",
+              "raum",
+              "beginn",
+              "ende"
+            ],
+            "filter": {
+              "mode": "all",
+              "conditions": []
+            }
+          },
+          {
+            "entity": "feedback",
+            "columns": [
+              "vortrag",
+              "sterne"
+            ],
+            "filter": {
+              "mode": "all",
+              "conditions": []
+            }
+          },
+          {
+            "entity": "feedback",
+            "columns": [
+              "vortrag",
+              "kommentar",
+              "oeffentlich",
+              "auf_leinwand"
+            ],
+            "filter": {
+              "mode": "all",
+              "conditions": [
+                {
+                  "field": "oeffentlich",
+                  "op": "eq",
+                  "value": "true"
+                },
+                {
+                  "field": "auf_leinwand",
+                  "op": "eq",
+                  "value": "true"
+                },
+                {
+                  "field": "kommentar",
+                  "op": "not_empty"
+                }
+              ]
+            }
+          }
+        ],
+        "contract": [
+          "Lädt sich alle 15 Sekunden selbst neu und liest die Feedbacks direkt von der Plattform, kein Werkzeug rechnet pro Feedback.",
+          "Zeigt oben den Titel und den Referenten oder die Referentin des gewählten Vortrags, darunter den Durchschnitt der Sterne (eine Nachkommastelle) und die Anzahl der Bewertungen.",
+          "Zeigt nur Fragen, bei denen die Teilnehmenden öffentlich angekreuzt haben und die Moderation Auf Leinwand anzeigen gesetzt hat, neueste oben.",
+          "Gibt es noch keine Bewertung, steht dort Noch keine Bewertungen; gibt es keine freigegebene Frage, steht dort Noch keine Fragen.",
+          "Zeigt keine Namen oder andere Angaben zu den Teilnehmenden, das Feedback bleibt anonym."
+        ],
+        "shows_marked": "feedback.auf_leinwand=true",
+        "edits": [],
+        "compose": []
+      }
+    ],
+    "writes": [],
+    "wishes": []
+  }
+}

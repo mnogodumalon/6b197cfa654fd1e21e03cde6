@@ -1,0 +1,36 @@
+{
+  "pages": {
+    "en": {
+      "1 Bewertung": "1 rating",
+      "1 auf Leinwand": "1 on screen",
+      "1 offene Frage": "1 open question",
+      "Alle Fragen sind bearbeitet — {0} liegen vor.": "All questions have been handled — {0} available.",
+      "Alle Räume": "All rooms",
+      "Auswertung je Vortrag": "Results by talk",
+      "Beamer-Seite öffnen": "Open projector page",
+      "Bewertungen": "Ratings",
+      "Ersten Vortrag anlegen": "Create first talk",
+      "Fragen für die Leinwand": "Questions for the screen",
+      "Fragen warten auf Freigabe, u. a. zu {0}.": "Questions awaiting approval, including on {0}.",
+      "Fragen zur Freigabe": "Questions for approval",
+      "Freigeben": "Approve",
+      "Gerade laufen die Vorträge von {0}.": "Currently running: talks by {0}.",
+      "Keine Frage wartet auf Freigabe.": "No questions awaiting approval.",
+      "Keine Vorträge für diese Auswahl.": "No talks for this selection.",
+      "Lege die Vorträge des Fachtags an, dann kann das Feedback losgehen.": "Create the conference talks, then the feedback can begin.",
+      "Länge": "Length",
+      "Noch keine Vorträge — starte mit dem ersten Vortrag des Fachtags.": "No talks yet — start with the first talk of the conference.",
+      "QR-Link zur Bewertung": "QR link to rating",
+      "Vortrag anlegen": "Create talk",
+      "Vorträge ohne Bewertung": "Talks without ratings",
+      "War der Vortrag zu lang?": "Was the talk too long?",
+      "keine Bewertung": "no ratings",
+      "noch offen": "still open",
+      "{0} Bewertungen": "{0} ratings",
+      "{0} auf Leinwand": "{0} on screen",
+      "{0} offene Fragen": "{0} open questions",
+      "Ø Sterne gesamt": "Avg. stars overall"
+    }
+  },
+  "v": 1
+}

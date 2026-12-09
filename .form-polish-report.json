@@ -1,0 +1,20 @@
+{
+  "entities": {
+    "Vorträge": {
+      "placeholders_set": 5,
+      "defaults_keys": [
+        "beginn"
+      ],
+      "computed_keys": [
+        "_vortrag_dauer_stunden"
+      ],
+      "reason": "Beginn/Ende bilden ein Paar, daher eine Dauer in Stunden als virtuelles Feld für die Zusammenfassung; kein Preis vorhanden."
+    },
+    "Feedback": {
+      "placeholders_set": 2,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da das Feedback nur aus Auswahlfeldern, Text und Schaltern ohne numerische Kette besteht."
+    }
+  }
+}
