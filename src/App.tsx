@@ -24,6 +24,8 @@ const FilesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ defaul
 const PublicPagesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.PublicPagesPage })));
 const BeamerView = lazy(() => import('@/pages/views/BeamerView'));
 // <custom:imports>
+const IntentFragenFreigebenPage = lazy(() => import('@/pages/intents/FragenFreigebenPage'));
+import { DashboardSkeleton } from '@/components/DashboardStates';
 // </custom:imports>
 
 // a view outside the chrome never mounts <Layout>, whose effect sets the tab title —
@@ -130,6 +132,7 @@ export default function App() {
                 <Route path="dateien/:appId/:identifier" element={<FilesPage />} />
                 <Route path="oeffentliche-seiten" element={<PublicPagesPage />} />
                 {/* <custom:routes> */}
+                <Route path="intents/fragen-freigeben" element={<Suspense fallback={<DashboardSkeleton />}><IntentFragenFreigebenPage /></Suspense>} />
                 {/* </custom:routes> */}
                 {/* An unknown hash (a bookmark from before a rebuild renamed the
                     flows, a mistyped link) must not be a blank page. */}
